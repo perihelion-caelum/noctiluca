@@ -1,0 +1,1293 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102b20">
+<title>NOCTILUCA — The Private Archive</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+
+<style>
+:root{
+ --forest:#102b20;
+ --forest2:#1b4030;
+ --forest3:#31583e;
+ --moss:#647d5b;
+ --sage:#a7b69a;
+ --cream:#f5efdf;
+ --paper:#fffaf0;
+ --paper2:#eae1ce;
+ --paper3:#d8c9ac;
+ --ink:#263328;
+ --muted:#777b6d;
+ --gold:#b6975c;
+ --gold2:#d3b879;
+ --line:rgba(37,67,46,.2);
+ --shadow:0 18px 48px rgba(5,28,17,.13);
+ --serif:'Playfair Display',serif;
+ --display:'Cinzel',serif;
+ --sans:'DM Sans',sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ margin:0;
+ background:var(--forest);
+ color:var(--ink);
+ font-family:var(--sans);
+ overflow-x:hidden;
+}
+body:before{
+ content:"";
+ position:fixed;inset:0;pointer-events:none;z-index:0;
+ opacity:.16;
+ background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.2'/%3E%3C/svg%3E");
+}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+a{transition:.25s}
+::selection{background:var(--forest3);color:white}
+
+/* HEADER */
+.top{
+ position:relative;z-index:2;
+ background:var(--forest);
+ color:var(--cream);
+ padding:17px 7%;
+ display:flex;justify-content:space-between;align-items:center;
+ border-bottom:1px solid rgba(211,184,121,.35);
+}
+.brand{
+ font:17px var(--display);
+ letter-spacing:5px;
+ display:flex;align-items:center;gap:10px;
+}
+.brand-mark{color:var(--gold2);font-size:20px}
+.top-right{display:flex;align-items:center;gap:20px}
+.top-note{
+ font-size:9px;letter-spacing:2.5px;color:#c6c6a9;
+}
+.key{
+ background:transparent;border:1px solid rgba(211,184,121,.35);
+ color:var(--gold2);width:36px;height:36px;
+ font-size:16px;transition:.25s;
+}
+.key:hover{background:var(--gold);color:var(--forest)}
+
+/* NAVIGATION */
+nav{
+ position:relative;z-index:2;
+ display:flex;justify-content:center;gap:clamp(13px,3vw,35px);
+ flex-wrap:wrap;padding:16px 5%;
+ background:#173629;
+ border-bottom:1px solid rgba(255,255,255,.07);
+}
+nav a{
+ text-decoration:none;color:#d9decf;
+ font-size:9px;letter-spacing:1.8px;
+}
+nav a:hover{color:var(--gold2)}
+
+/* HERO */
+.hero{
+ min-height:570px;
+ position:relative;overflow:hidden;
+ display:flex;align-items:center;
+ padding:90px 10%;
+ color:var(--cream);
+ background:
+ radial-gradient(ellipse at 78% 40%,rgba(101,137,83,.25),transparent 40%),
+ linear-gradient(120deg,#102b20 0%,#1b4030 55%,#294b35 100%);
+ border-bottom:1px solid var(--gold);
+}
+.hero-content{position:relative;z-index:2;max-width:700px}
+.kicker{
+ font-size:9px;letter-spacing:3px;
+ text-transform:uppercase;color:var(--gold);
+}
+.hero h1{
+ font:500 clamp(48px,9vw,105px)/1.08 var(--display);
+ letter-spacing:clamp(4px,1vw,10px);
+ margin:25px 0 18px;
+}
+.hero-subtitle{
+ font:italic clamp(17px,2.2vw,22px)/1.8 var(--serif);
+ color:#e5dfca;max-width:650px;
+}
+.hero-foot{
+ margin-top:35px;
+ font-size:9px;letter-spacing:2.5px;color:var(--gold2);
+ display:flex;align-items:center;gap:13px;
+}
+.hero-foot:before{content:"";width:38px;height:1px;background:var(--gold)}
+.hero-illustration{
+ position:absolute;right:5%;top:50%;transform:translateY(-50%);
+ width:min(38vw,430px);opacity:.9;
+}
+.hero-illustration svg{width:100%;height:auto;overflow:visible}
+.hero-illustration .orbit{stroke:rgba(211,184,121,.5);fill:none;stroke-width:1}
+.hero-illustration .stem{stroke:#a8b995;fill:none;stroke-width:2}
+.hero-illustration .leaf{fill:#829b78;stroke:#c3c9a5;stroke-width:.7}
+.hero-illustration .flower{fill:#fff8e8;stroke:#d5c9a8;stroke-width:.7}
+.hero-illustration .centre{fill:#d3b879}
+
+/* MAIN */
+main{
+ max-width:1300px;margin:0 auto;
+ padding:0 6% 100px;
+ position:relative;z-index:1;
+ background:var(--cream);
+}
+.section{
+ padding-top:72px;scroll-margin-top:20px;
+ position:relative;
+}
+.heading{
+ display:flex;justify-content:space-between;align-items:end;
+ gap:18px;flex-wrap:wrap;margin-bottom:25px;
+}
+h2{
+ font:500 clamp(24px,3vw,34px) var(--display);
+ color:var(--forest);margin:9px 0;
+}
+.desc{
+ font-size:12px;line-height:1.85;
+ color:var(--muted);max-width:680px;
+}
+
+/* BOTANICAL DETAILS */
+.botanical{
+ position:absolute;pointer-events:none;z-index:1;
+ width:100px;height:100px;opacity:.82;
+}
+.botanical svg{width:100%;height:100%;overflow:visible}
+.vine-line{fill:none;stroke:#66815d;stroke-width:2;stroke-linecap:round}
+.vine-leaf{fill:#819777;stroke:#536e4d;stroke-width:.7}
+.flower-petal{fill:#fffdf4;stroke:#d9d0b9;stroke-width:.8}
+.flower-core{fill:#d0ae68}
+.botanical.one{top:-24px;right:10px;transform:rotate(12deg)}
+.botanical.two{bottom:-30px;left:-18px;transform:rotate(175deg)}
+.botanical.three{top:8px;left:-20px;transform:rotate(-30deg)}
+.botanical.four{bottom:-20px;right:-13px;transform:rotate(190deg)}
+.section-flourish{
+ position:absolute;right:4%;top:62px;
+ color:var(--moss);font:28px var(--serif);opacity:.45;
+}
+
+/* PANELS */
+.panel{
+ position:relative;
+ background:var(--paper);
+ border:1px solid rgba(60,88,56,.24);
+ padding:28px;
+ box-shadow:var(--shadow);
+ overflow:hidden;
+}
+.panel:after{
+ content:"";
+ position:absolute;inset:7px;
+ border:1px solid rgba(183,151,92,.2);
+ pointer-events:none;
+}
+.panel.dark{
+ background:linear-gradient(135deg,#163729,#244b36);
+ color:var(--cream);
+ border:1px solid var(--gold);
+}
+.panel.dark:after{border-color:rgba(211,184,121,.23)}
+.grid{display:grid;gap:19px}
+.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+
+/* BUTTONS */
+.btn{
+ position:relative;
+ background:var(--forest);
+ color:var(--cream);
+ border:1px solid var(--gold);
+ padding:12px 18px;
+ font-size:9px;letter-spacing:1.6px;
+ text-transform:uppercase;
+ transition:.3s;
+}
+.btn:hover{
+ background:var(--gold);
+ color:var(--forest);
+ transform:translateY(-2px);
+ box-shadow:0 6px 16px rgba(16,43,32,.16);
+}
+.btn.outline{background:transparent;color:var(--forest)}
+.btn.outline:hover{background:var(--forest);color:var(--cream)}
+.btn.small{padding:8px 12px;font-size:8px}
+.btn.danger{border-color:#a35f4d;color:#a35f4d;background:transparent}
+.btn.danger:hover{background:#a35f4d;color:white}
+
+/* INPUTS */
+input,textarea,select{
+ width:100%;padding:12px 13px;
+ border:1px solid var(--paper3);
+ background:#fffdf7;color:var(--ink);
+ outline:none;border-radius:0;
+ transition:.2s;
+}
+input:focus,textarea:focus,select:focus{
+ border-color:var(--moss);
+ box-shadow:0 0 0 3px rgba(100,125,91,.1);
+}
+textarea{min-height:130px;resize:vertical;line-height:1.7}
+label{
+ display:block;font-size:9px;letter-spacing:1.5px;
+ text-transform:uppercase;color:var(--muted);margin:15px 0 7px;
+}
+.searchbar{display:flex;gap:10px;flex-wrap:wrap}
+.searchbar input{flex:1;min-width:180px}
+.tabs{display:flex;gap:7px;flex-wrap:wrap;margin:18px 0 22px}
+.tab{
+ border:1px solid var(--paper3);background:transparent;
+ color:var(--muted);padding:9px 13px;
+ font-size:8px;letter-spacing:1.4px;text-transform:uppercase;
+ transition:.2s;
+}
+.tab.active,.tab:hover{
+ background:var(--forest);color:var(--cream);
+ border-color:var(--forest);
+}
+
+/* CARDS */
+.card{
+ position:relative;
+ min-height:210px;
+ background:var(--paper);
+ border:1px solid rgba(55,83,53,.22);
+ padding:23px;
+ box-shadow:0 7px 22px rgba(30,48,32,.07);
+ transition:transform .35s,box-shadow .35s,border-color .35s;
+ overflow:hidden;
+}
+.card:before{
+ content:"";
+ position:absolute;left:0;top:0;width:3px;height:0;
+ background:var(--moss);transition:.35s;
+}
+.card:hover{
+ transform:translateY(-6px);
+ box-shadow:0 20px 35px rgba(22,48,30,.13);
+ border-color:var(--gold);
+}
+.card:hover:before{height:100%}
+.card .symbol{
+ font-size:29px;color:var(--gold);margin-bottom:17px;
+}
+.card h3{
+ font:20px/1.35 var(--serif);
+ margin:7px 0 10px;color:var(--forest);
+}
+.card p{font-size:11px;line-height:1.8;color:var(--muted)}
+.card .meta{
+ font-size:8px;letter-spacing:1.6px;
+ color:var(--moss);text-transform:uppercase;
+}
+.card-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:17px}
+.card-actions button{font-size:8px}
+.bookmark{
+ position:absolute;right:15px;top:15px;
+ border:0;background:transparent;color:var(--gold);
+ font-size:20px;z-index:2;transition:.2s;
+}
+.bookmark:hover{transform:scale(1.2)}
+.pill{
+ display:inline-block;background:#e5e9db;color:var(--forest);
+ padding:6px 9px;font-size:8px;letter-spacing:1.2px;
+ margin:5px 3px 3px 0;
+ border:1px solid rgba(70,99,62,.16);
+}
+
+/* STATS */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.stat{
+ padding:18px;background:#e9e9d9;
+ border-left:2px solid var(--gold);
+}
+.stat strong{
+ font:27px var(--serif);color:var(--forest);display:block;
+}
+.stat span{
+ font-size:8px;letter-spacing:1.5px;
+ color:var(--muted);text-transform:uppercase;
+}
+.quote{
+ font:italic 19px/1.9 var(--serif);color:#eee7d4;
+}
+.quote-author{
+ font-size:8px;letter-spacing:2.2px;color:var(--gold2);margin-top:18px;
+}
+
+/* TIMELINE */
+.timeline-item{
+ position:relative;border-left:1px solid var(--gold);
+ padding:8px 0 24px 23px;margin-left:8px;
+}
+.timeline-item:before{
+ content:"";position:absolute;left:-5px;top:13px;
+ width:9px;height:9px;border-radius:50%;
+ background:var(--forest3);border:1px solid var(--gold);
+}
+.timeline-item strong{font:19px var(--serif);color:var(--forest)}
+.timeline-item p{font-size:11px;line-height:1.8;color:var(--muted)}
+
+/* READER */
+.document-modal,.admin-modal,.login-modal{
+ position:fixed;inset:0;background:rgba(5,19,12,.84);
+ backdrop-filter:blur(5px);z-index:20;
+ display:none;align-items:center;justify-content:center;padding:18px;
+}
+.document-modal.show,.admin-modal.show,.login-modal.show{display:flex}
+.reader{
+ background:var(--paper);width:min(800px,100%);max-height:91vh;
+ overflow:auto;padding:clamp(25px,6vw,65px);
+ border:1px solid var(--gold);
+ outline:1px solid rgba(211,184,121,.45);
+ outline-offset:-8px;position:relative;
+ box-shadow:0 25px 90px rgba(0,0,0,.3);
+}
+.reader-close{
+ position:absolute;right:22px;top:17px;
+ border:0;background:none;font-size:25px;color:var(--forest);
+}
+.reader-id{font-size:8px;letter-spacing:3px;color:var(--gold);text-transform:uppercase}
+.reader h2{font:500 clamp(27px,5vw,44px)/1.25 var(--display);margin:20px 0}
+.reader-body{
+ font:16px/2.15 var(--serif);
+ white-space:pre-wrap;margin-top:30px;color:#394237;
+}
+.reader-intro{
+ font:italic 18px/1.9 var(--serif);
+ color:var(--muted);border-left:2px solid var(--gold);
+ padding-left:18px;
+}
+.reader-footer{margin-top:35px;border-top:1px solid var(--line);padding-top:20px}
+
+/* ADMIN */
+.admin-box{
+ background:var(--cream);width:min(1000px,100%);
+ max-height:93vh;overflow:auto;padding:28px;
+ border:1px solid var(--gold);
+ box-shadow:0 20px 70px rgba(0,0,0,.35);
+}
+.admin-header{display:flex;justify-content:space-between;gap:12px;align-items:center}
+.admin-header h2{font-size:22px}
+.admin-tabs{display:flex;gap:7px;flex-wrap:wrap;margin:20px 0}
+.admin-tab{
+ padding:9px 13px;background:var(--paper2);
+ border:1px solid var(--line);font-size:8px;letter-spacing:1.3px;
+}
+.admin-tab.active{background:var(--forest);color:var(--cream)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.form-grid .full{grid-column:1/-1}
+.notice{font-size:10px;line-height:1.8;color:var(--muted);margin-top:12px}
+.empty{text-align:center;padding:35px;color:var(--muted);font:italic 15px var(--serif)}
+.list-item{padding:13px 0;border-bottom:1px solid var(--line)}
+.divider{height:1px;background:var(--line);margin:20px 0}
+
+/* FOOTER */
+footer{
+ position:relative;overflow:hidden;
+ background:var(--forest);color:var(--cream);
+ padding:65px 6%;text-align:center;
+ border-top:1px solid var(--gold);
+}
+footer strong{font:22px var(--display);letter-spacing:6px}
+footer p{font:italic 15px var(--serif);color:#d3d7c5}
+footer small{font-size:8px;letter-spacing:2.5px;color:var(--gold2)}
+footer .footer-flower{font-size:25px;color:#e7e4d4;margin-bottom:15px}
+
+/* RESPONSIVE */
+.hidden{display:none!important}
+@media(max-width:850px){
+ .hero-illustration{right:-8%;opacity:.35;width:48vw}
+ .hero-content{max-width:620px}
+ .grid.three{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .grid.four{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:600px){
+ .top{padding:14px 5%}
+ .top-note{display:none}
+ nav{justify-content:flex-start;gap:15px;padding:14px 5%}
+ .hero{min-height:490px;padding:65px 7%}
+ .hero h1{letter-spacing:3px}
+ .hero-illustration{width:70vw;right:-20%;opacity:.2}
+ main{padding:0 5% 70px}
+ .section{padding-top:55px}
+ .grid.two,.grid.three,.grid.four{grid-template-columns:1fr}
+ .stats{grid-template-columns:repeat(3,1fr)}
+ .panel{padding:20px}
+ .card{min-height:180px}
+ .form-grid{grid-template-columns:1fr}
+ .form-grid .full{grid-column:auto}
+ .admin-box{padding:17px}
+ .quote{font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{scroll-behavior:auto!important;transition:none!important}
+}
+</style>
+</head>
+
+<body>
+<header class="top">
+ <div class="brand"><span class="brand-mark">✧</span> NOCTILUCA</div>
+ <div class="top-right">
+  <span class="top-note">PRIVATE ARCHIVE · EST. IN CURIOSITY</span>
+  <button class="key" id="keyBtn" title="Curator access">⌘</button>
+ </div>
+</header>
+
+<nav>
+ <a href="#home">THE ARCHIVE</a>
+ <a href="#departments">DEPARTMENTS</a>
+ <a href="#discoveries">DISCOVERIES</a>
+ <a href="#timeline">TIMELINE</a>
+ <a href="#bookmarks">BOOKMARKS</a>
+ <a href="#about">THE CURATOR</a>
+</nav>
+
+<section class="hero" id="home">
+ <div class="hero-content">
+  <div class="kicker">A private collection of knowledge</div>
+  <h1>NOCTILUCA</h1>
+  <p class="hero-subtitle">Some things are too fascinating to be forgotten. A collection of histories, discoveries, mysteries and stories — carefully preserved for the curious.</p>
+  <div class="hero-foot">THE ARCHIVE IS OPEN · EXPLORE AT YOUR OWN PACE</div>
+ </div>
+
+ <div class="hero-illustration" aria-hidden="true">
+  <svg viewBox="0 0 420 460" fill="none">
+   <ellipse class="orbit" cx="210" cy="220" rx="160" ry="190" transform="rotate(25 210 220)"/>
+   <ellipse class="orbit" cx="210" cy="220" rx="120" ry="165" transform="rotate(-30 210 220)"/>
+   <path class="stem" d="M205 420 C160 330 265 275 210 190 C180 140 220 100 250 38"/>
+   <path class="stem" d="M206 325 C140 300 115 260 91 215"/>
+   <path class="stem" d="M210 270 C275 250 310 215 333 170"/>
+   <path class="stem" d="M185 215 C130 180 135 140 115 105"/>
+   <path class="stem" d="M235 140 C290 120 300 80 318 45"/>
+   <path class="leaf" d="M174 326 Q120 302 137 265 Q175 276 174 326Z"/>
+   <path class="leaf" d="M205 360 Q255 320 274 345 Q252 382 205 360Z"/>
+   <path class="leaf" d="M139 257 Q92 245 92 215 Q132 218 139 257Z"/>
+   <path class="leaf" d="M280 238 Q300 190 331 195 Q324 232 280 238Z"/>
+   <path class="leaf" d="M191 205 Q145 179 151 148 Q189 158 191 205Z"/>
+   <path class="leaf" d="M240 143 Q285 106 306 126 Q279 158 240 143Z"/>
+   <path class="leaf" d="M248 76 Q267 37 293 44 Q284 78 248 76Z"/>
+   <g transform="translate(250 36)">
+    <ellipse class="flower-petal" rx="9" ry="18" transform="rotate(0) translate(0 -12)"/>
+    <ellipse class="flower-petal" rx="9" ry="18" transform="rotate(60) translate(0 -12)"/>
+    <ellipse class="flower-petal" rx="9" ry="18" transform="rotate(120) translate(0 -12)"/>
+    <circle class="flower-centre" r="5"/>
+   </g>
+   <g transform="translate(91 211)">
+    <ellipse class="flower-petal" rx="7" ry="15" transform="translate(0 -10)"/>
+    <ellipse class="flower-petal" rx="7" ry="15" transform="rotate(60) translate(0 -10)"/>
+    <ellipse class="flower-petal" rx="7" ry="15" transform="rotate(120) translate(0 -10)"/>
+    <circle class="flower-centre" r="4"/>
+   </g>
+   <g transform="translate(334 170)">
+    <ellipse class="flower-petal" rx="8" ry="16" transform="translate(0 -11)"/>
+    <ellipse class="flower-petal" rx="8" ry="16" transform="rotate(60) translate(0 -11)"/>
+    <ellipse class="flower-petal" rx="8" ry="16" transform="rotate(120) translate(0 -11)"/>
+    <circle class="flower-centre" r="4"/>
+   </g>
+   <circle cx="210" cy="190" r="3" fill="#d3b879"/>
+   <circle cx="318" cy="45" r="3" fill="#d3b879"/>
+   <circle cx="115" cy="105" r="3" fill="#d3b879"/>
+  </svg>
+ </div>
+</section>
+
+<main>
+<section class="section">
+ <div class="botanical one" aria-hidden="true">
+  <svg viewBox="0 0 120 120">
+   <path class="vine-line" d="M112 5 C70 25 105 55 55 72 S18 92 5 116"/>
+   <path class="vine-line" d="M76 35 Q40 12 34 40"/>
+   <path class="vine-leaf" d="M76 35 Q48 8 34 40 Q58 43 76 35Z"/>
+   <path class="vine-leaf" d="M56 72 Q26 46 15 70 Q34 82 56 72Z"/>
+   <g transform="translate(34 40)">
+    <ellipse class="flower-petal" rx="6" ry="12" transform="translate(0 -8)"/>
+    <ellipse class="flower-petal" rx="6" ry="12" transform="rotate(72) translate(0 -8)"/>
+    <ellipse class="flower-petal" rx="6" ry="12" transform="rotate(144) translate(0 -8)"/>
+    <ellipse class="flower-petal" rx="6" ry="12" transform="rotate(216) translate(0 -8)"/>
+    <ellipse class="flower-petal" rx="6" ry="12" transform="rotate(288) translate(0 -8)"/>
+    <circle class="flower-core" r="3"/>
+   </g>
+  </svg>
+ </div>
+ <div class="heading">
+  <div>
+   <div class="kicker">Welcome, researcher</div>
+   <h2>The Reading Room</h2>
+   <div class="desc">A little corner of the world dedicated to things worth knowing. Browse the departments, discover a forgotten file, or search the collection.</div>
+  </div>
+  <button class="btn" id="randomBtn">Open a random file ✦</button>
+ </div>
+
+ <div class="grid two">
+  <div class="panel dark">
+   <div class="kicker">Today's archive quotation</div>
+   <div class="quote" id="dailyQuote">“The important thing is not to stop questioning.”</div>
+   <div class="quote-author" id="quoteAuthor">ALBERT EINSTEIN</div>
+  </div>
+  <div class="panel">
+   <div class="kicker">The collection at a glance</div>
+   <div class="stats" style="margin-top:18px">
+    <div class="stat"><strong id="totalDocs">0</strong><span>Documents</span></div>
+    <div class="stat"><strong id="totalSaved">0</strong><span>Bookmarks</span></div>
+    <div class="stat"><strong id="totalRead">0</strong><span>Recently read</span></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="departments">
+ <span class="section-flourish">❀</span>
+ <div class="heading">
+  <div>
+   <div class="kicker">The five collections</div>
+   <h2>Departments</h2>
+   <div class="desc">Each department holds a different kind of curiosity. Choose a door.</div>
+  </div>
+ </div>
+ <div class="grid five" id="departmentGrid" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr))"></div>
+</section>
+
+<section class="section" id="discoveries">
+ <div class="botanical two" aria-hidden="true">
+  <svg viewBox="0 0 120 120">
+   <path class="vine-line" d="M5 110 C42 75 12 50 57 36 S90 15 110 3"/>
+   <path class="vine-leaf" d="M42 70 Q5 57 10 35 Q38 40 42 70Z"/>
+   <path class="vine-leaf" d="M70 29 Q65 0 93 5 Q94 25 70 29Z"/>
+   <g transform="translate(10 35)">
+    <ellipse class="flower-petal" rx="6" ry="12" transform="translate(0 -8)"/>
+    <ellipse class="flower-petal" rx="6" ry="12" transform="rotate(72) translate(0 -8)"/>
+    <ellipse class="flower-petal" rx="6" ry="12" transform="rotate(144) translate(0 -8)"/>
+    <ellipse class="flower-petal" rx="6" ry="12" transform="rotate(216) translate(0 -8)"/>
+    <ellipse class="flower-petal" rx="6" ry="12" transform="rotate(288) translate(0 -8)"/>
+    <circle class="flower-core" r="3"/>
+   </g>
+  </svg>
+ </div>
+ <div class="heading">
+  <div>
+   <div class="kicker">Catalogue / all documents</div>
+   <h2>The Archive Catalogue</h2>
+   <div class="desc">Search the collection by title, topic, category or document number.</div>
+  </div>
+ </div>
+ <div class="panel">
+  <div class="searchbar">
+   <input id="searchInput" placeholder="Search the archive...">
+   <button class="btn outline" id="clearSearch">Clear</button>
+  </div>
+  <div class="tabs" id="categoryTabs">
+   <button class="tab active" data-filter="All">All files</button>
+   <button class="tab" data-filter="History">History</button>
+   <button class="tab" data-filter="Science">Science</button>
+   <button class="tab" data-filter="Mystery">Mystery</button>
+   <button class="tab" data-filter="Writing">Writing</button>
+   <button class="tab" data-filter="Ideas">Ideas</button>
+  </div>
+  <div class="grid three" id="documentGrid"></div>
+ </div>
+</section>
+
+<section class="section" id="timeline">
+ <div class="heading">
+  <div>
+   <div class="kicker">A journey through time</div>
+   <h2>Historical Timeline</h2>
+   <div class="desc">A few landmarks from the long, complicated, extraordinary story of humanity.</div>
+  </div>
+ </div>
+ <div class="panel" id="timelineList"></div>
+</section>
+
+<section class="section" id="bookmarks">
+ <div class="heading">
+  <div>
+   <div class="kicker">Your personal collection</div>
+   <h2>Saved Files</h2>
+   <div class="desc">Your bookmarked documents, kept close for another reading.</div>
+  </div>
+ </div>
+ <div class="grid three" id="bookmarkGrid"></div>
+</section>
+
+<section class="section">
+ <div class="heading">
+  <div>
+   <div class="kicker">Recently opened</div>
+   <h2>Reading History</h2>
+  </div>
+ </div>
+ <div class="panel" id="historyList"></div>
+</section>
+
+<section class="section" id="about">
+ <div class="botanical four" aria-hidden="true">
+  <svg viewBox="0 0 120 120">
+   <path class="vine-line" d="M110 110 C80 65 105 45 55 35 S20 20 8 4"/>
+   <path class="vine-leaf" d="M78 64 Q108 39 111 60 Q99 78 78 64Z"/>
+   <path class="vine-leaf" d="M50 34 Q24 3 10 20 Q27 43 50 34Z"/>
+   <g transform="translate(10 20)">
+    <ellipse class="flower-petal" rx="6" ry="12" transform="translate(0 -8)"/>
+    <ellipse class="flower-petal" rx="6" ry="12" transform="rotate(72) translate(0 -8)"/>
+    <ellipse class="flower-petal" rx="6" ry="12" transform="rotate(144) translate(0 -8)"/>
+    <ellipse class="flower-petal" rx="6" ry="12" transform="rotate(216) translate(0 -8)"/>
+    <ellipse class="flower-petal" rx="6" ry="12" transform="rotate(288) translate(0 -8)"/>
+    <circle class="flower-core" r="3"/>
+   </g>
+  </svg>
+ </div>
+ <div class="heading">
+  <div>
+   <div class="kicker">A note from the curator</div>
+   <h2>The Person Behind the Papers</h2>
+  </div>
+ </div>
+ <div class="panel dark">
+  <div class="kicker">A letter from the desk</div>
+  <div class="quote" style="margin-top:18px">
+   “Welcome to NOCTILUCA.
+   <br><br>
+   I made this archive because apparently having too many interests is not a recognised academic department. History, science, forgotten civilisations, strange discoveries, stories — they all end up here eventually.
+   <br><br>
+   Think of this place as a very organised collection of my curiosity. Emphasis on organised. The actual desk situation may be another matter.
+   <br><br>
+   Explore freely. Question everything. And please don't blame the curator if you accidentally spend three hours reading about an ancient civilisation.”
+  </div>
+  <div class="quote-author">SOFIA NAAZ · CREATOR & KEEPER OF NOCTILUCA</div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="footer-flower">✿</div>
+ <strong>NOCTILUCA</strong>
+ <p>For the curious, the questioning, and the wonderfully distracted.</p>
+ <small>THE ARCHIVE REMAINS OPEN.</small>
+</footer>
+
+<!-- DOCUMENT READER -->
+<div class="document-modal" id="readerModal">
+ <article class="reader">
+  <button class="reader-close" id="readerClose">×</button>
+  <div class="reader-id" id="readerId"></div>
+  <div class="kicker" id="readerCategory"></div>
+  <h2 id="readerTitle"></h2>
+  <div class="reader-intro" id="readerIntro"></div>
+  <div class="reader-body" id="readerBody"></div>
+  <div class="reader-footer">
+   <div class="notice" id="readerNotes"></div>
+   <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:15px">
+    <button class="btn" id="readerBookmark">☆ Bookmark</button>
+    <button class="btn outline" id="readerClose2">Close document</button>
+   </div>
+  </div>
+ </article>
+</div>
+
+<!-- LOGIN -->
+<div class="login-modal" id="loginModal">
+ <div class="panel" style="width:min(390px,100%);padding:30px">
+  <div class="kicker">Restricted access</div>
+  <h2 style="font-size:21px">Curator's Entrance</h2>
+  <p class="desc">The archive's management room is reserved for its keeper.</p>
+  <label for="passwordInput">Passphrase</label>
+  <input type="password" id="passwordInput" placeholder="Enter curator passphrase">
+  <div id="loginError" class="notice" style="color:#a13d32"></div>
+  <div style="display:flex;gap:8px;margin-top:16px">
+   <button class="btn" id="loginBtn">Enter</button>
+   <button class="btn outline" id="loginCancel">Return</button>
+  </div>
+ </div>
+</div>
+
+<!-- ADMIN -->
+<div class="admin-modal" id="adminModal">
+ <div class="admin-box">
+  <div class="admin-header">
+   <div>
+    <div class="kicker">Restricted / curator workspace</div>
+    <h2>Archive Management</h2>
+   </div>
+   <button class="btn outline small" id="adminClose">Close ×</button>
+  </div>
+  <div class="admin-tabs">
+   <button class="admin-tab active" data-admin="overview">Overview</button>
+   <button class="admin-tab" data-admin="documents">Documents</button>
+   <button class="admin-tab" data-admin="timeline">Timeline</button>
+   <button class="admin-tab" data-admin="settings">Settings</button>
+   <button class="admin-tab" data-admin="backup">Backup</button>
+  </div>
+  <div id="adminContent"></div>
+ </div>
+</div>
+
+<script>
+/* =========================================
+   NOCTILUCA DATA
+   ========================================= */
+
+const DEPARTMENTS=[
+ {id:"history",name:"The Historical Vault",category:"History",symbol:"⌂",desc:"Empires, civilisations, lost cities and overlooked lives."},
+ {id:"science",name:"The Scientific Cabinet",category:"Science",symbol:"✧",desc:"Space, physics, chemistry, nature and discoveries."},
+ {id:"mystery",name:"The Unsolved Files",category:"Mystery",symbol:"⌕",desc:"Puzzles, archaeological debates and unanswered questions."},
+ {id:"writing",name:"The Writer's Room",category:"Writing",symbol:"✒",desc:"Stories, essays, reflections and unfinished manuscripts."},
+ {id:"ideas",name:"The Curator's Desk",category:"Ideas",symbol:"❖",desc:"Research notes, questions, plans and curious ideas."}
+];
+
+const STARTER_DOCS=[
+{id:"HIS-001",title:"The Library That Held the World",category:"History",department:"history",symbol:"⌂",intro:"The ancient Library of Alexandria became one of the most enduring symbols of humanity's desire to collect knowledge.",body:`In the ancient city of Alexandria, in Egypt, stood an institution that has captured the imagination of historians for centuries: the Great Library.
+
+Founded during the early Ptolemaic period, the Library was associated with the Mouseion, a centre of scholarship and research. Scholars came to study literature, mathematics, astronomy, medicine and philosophy.
+
+Its exact size, organisation and fate remain subjects of historical debate. Popular accounts sometimes describe a single dramatic destruction, but the evidence suggests a more complicated story involving multiple episodes of decline and damage.
+
+The Library became a symbol of something larger than a building: the ambition to gather, preserve and expand human knowledge.
+
+Perhaps its greatest legacy is not the number of scrolls it held, but the idea that knowledge should travel beyond the lifetime of the person who discovers it.`,notes:"Research lead: Ptolemaic Egypt, ancient scholarship, history of libraries."},
+{id:"SCI-001",title:"The Stars Are Time Machines",category:"Science",department:"science",symbol:"✧",intro:"When you look into space, you are looking into the past. Light takes time to travel.",body:`Light is extraordinarily fast, travelling at approximately 299,792 kilometres per second in a vacuum.
+
+But the universe is enormous. Even at that speed, light needs time to cross cosmic distances.
+
+Sunlight takes about eight minutes and twenty seconds to reach Earth. When we see the Sun, we see it as it was a little over eight minutes ago.
+
+Light from the nearest star system, Alpha Centauri, takes more than four years to reach us.
+
+The Andromeda Galaxy is roughly 2.5 million light-years away. Its light began its journey long before modern humans existed.
+
+Astronomy is therefore a form of time travel through observation. Telescopes allow us to study different eras of cosmic history simply by collecting ancient light.`,notes:"Concepts: light-year, speed of light, astronomical distance."},
+{id:"MYS-001",title:"The Voynich Manuscript",category:"Mystery",department:"mystery",symbol:"⌕",intro:"An illustrated medieval manuscript written in a script that has resisted widely accepted interpretation.",body:`The Voynich Manuscript is a mysterious illustrated book generally dated to the early fifteenth century.
+
+It contains unusual drawings of plants, astronomical diagrams, bathing figures and other images, alongside a writing system that has not been convincingly deciphered.
+
+The manuscript takes its name from Wilfrid Voynich, a bookseller who acquired it in 1912.
+
+Researchers have proposed many explanations: an unknown language, an invented writing system, a cipher, or even a deliberately constructed text.
+
+No proposed decipherment has achieved broad scholarly acceptance.
+
+Its mystery is a useful reminder that historical evidence can be incomplete. A fascinating theory is not the same thing as a proven answer.`,notes:"Research lead: Beinecke Rare Book & Manuscript Library, Yale University."},
+{id:"HIS-002",title:"The House of Wisdom",category:"History",department:"history",symbol:"⌂",intro:"Baghdad became an extraordinary centre of scholarship during the Abbasid period.",body:`During the Abbasid era, Baghdad developed into a major centre of learning.
+
+The institution often called the House of Wisdom is associated with the intellectual culture of Abbasid Baghdad. Scholars worked with mathematical, philosophical, medical and astronomical texts.
+
+Translation movements brought works from Greek, Persian, Syriac and other intellectual traditions into Arabic.
+
+This knowledge was not simply preserved. Scholars studied, criticised, extended and transformed it.
+
+Mathematicians such as al-Khwarizmi helped shape the development of algebra. Astronomers refined observational methods and mathematical models.
+
+The story is not one of knowledge moving in a single direction. It is a history of exchange, translation, argument and discovery across cultures.`,notes:"Research lead: Abbasid Baghdad, translation movement, history of mathematics."},
+{id:"SCI-002",title:"Why Does Saturn Have Rings?",category:"Science",department:"science",symbol:"✧",intro:"Saturn's rings are vast, thin systems of icy and rocky particles orbiting the planet.",body:`Saturn's rings are made primarily of countless particles of water ice, with smaller amounts of rocky material and dust.
+
+They stretch across a huge distance, but are surprisingly thin compared with their width.
+
+The particles orbit Saturn at different speeds depending on their distance from the planet. Gravity plays a major role in shaping the rings and maintaining their structure.
+
+Saturn is not the only planet with rings. Jupiter, Uranus and Neptune also have ring systems, although they are much fainter.
+
+The rings are not solid discs. They are enormous collections of separate particles, each following its own orbit.`,notes:"Research lead: NASA Saturn and Cassini mission."},
+{id:"MYS-002",title:"The Antikythera Mechanism",category:"Mystery",department:"mystery",symbol:"⌕",intro:"An ancient Greek device of gears that modelled astronomical cycles.",body:`Recovered from a shipwreck near the Greek island of Antikythera, this remarkable object dates to around the second or first century BCE.
+
+Its complex system of interlocking gears was used to model astronomical cycles and predict celestial phenomena.
+
+Researchers have identified displays and mechanisms associated with the motions of the Sun and Moon, calendars and eclipse cycles.
+
+The mechanism demonstrates that ancient technological knowledge could be extraordinarily sophisticated.
+
+It also raises questions about how much ancient engineering knowledge has been lost because delicate objects rarely survive thousands of years underwater.`,notes:"Research lead: Antikythera Mechanism Research Project."},
+{id:"HIS-003",title:"The Observatory of Ulugh Beg",category:"History",department:"history",symbol:"⌂",intro:"A fifteenth-century observatory in Samarkand helped produce remarkably precise astronomical measurements.",body:`Ulugh Beg was a Timurid ruler and astronomer who established a major observatory in Samarkand.
+
+The observatory was equipped with a monumental astronomical instrument used to measure the positions of celestial bodies.
+
+Its scholars produced a star catalogue known as the Zij-i Sultani, containing measurements of remarkable accuracy for its time.
+
+Ulugh Beg's work is an important chapter in the history of astronomy, demonstrating the strength of scientific institutions in the medieval Islamic world.
+
+The observatory's remains still remind us that the history of astronomy is a global story.`,notes:"Research lead: Samarkand, Timurid science, Zij-i Sultani."},
+{id:"SCI-003",title:"The Chemistry of a Sunset",category:"Science",department:"science",symbol:"✧",intro:"The colours of sunset emerge from the interaction between sunlight and Earth's atmosphere.",body:`Sunlight contains many colours, even though it appears white to our eyes.
+
+As sunlight passes through the atmosphere, molecules scatter shorter wavelengths of light more strongly than longer wavelengths. This process is called Rayleigh scattering.
+
+When the Sun is near the horizon, its light travels through a longer path in the atmosphere.
+
+Much of the blue light is scattered out of the direct path. More red and orange light reaches the observer.
+
+Dust, water droplets and other particles can also affect the colours we see.
+
+A sunset is therefore a beautiful demonstration of atmospheric physics and optics.`,notes:"Concepts: electromagnetic spectrum, scattering, atmospheric optics."},
+{id:"IDE-001",title:"A Question Worth Following",category:"Ideas",department:"ideas",symbol:"❖",intro:"A research question is often more valuable than a quick answer.",body:`Research begins with curiosity, but it grows through careful questioning.
+
+A useful question is specific enough to investigate and open enough to reveal something unexpected.
+
+Instead of asking, "Is space interesting?", ask: "How do astronomers determine the chemical composition of a star that is many light-years away?"
+
+Instead of asking, "Was the ancient world advanced?", ask: "What evidence survives for the mathematical methods used by astronomers in medieval Samarkand?"
+
+The next step is to separate what is known, what is inferred and what remains uncertain.
+
+A good researcher does not simply collect facts. A good researcher learns how to evaluate them.`,notes:"A prompt for the curator's next investigation."},
+{id:"WRI-001",title:"The Things We Keep",category:"Writing",department:"writing",symbol:"✒",intro:"An unfinished page from the Writer's Room.",body:`Somewhere between the books I have read and the questions I have not yet answered, there is a little space that belongs entirely to me.
+
+It is where an idea can arrive without an invitation. Where a sentence can begin as a question and end somewhere completely unexpected.
+
+Perhaps that is what writing really is: giving a thought somewhere to live.
+
+This file is yours to change. Add your own writing, replace the text, and keep whatever deserves to stay.`,notes:"Starter creative writing entry. Replace with your own work."}
+];
+
+const STARTER_TIMELINE=[
+{year:"c. 3000 BCE",title:"Early Mesopotamian civilisations",description:"Urban societies developed writing systems, administration and monumental architecture."},
+{year:"c. 2600 BCE",title:"The Great Pyramid of Giza",description:"The pyramid of Khufu was constructed during Egypt's Old Kingdom."},
+{year:"c. 5th century BCE",title:"Classical Greek philosophy",description:"A period of major philosophical, political and scientific developments."},
+{year:"8th–10th centuries CE",title:"The Abbasid intellectual movement",description:"Translation, mathematics, astronomy and scholarship flourished across the Abbasid world."},
+{year:"15th century CE",title:"Ulugh Beg's astronomical work",description:"Samarkand became an important centre for precise astronomical observation."},
+{year:"1543 CE",title:"Copernicus publishes De revolutionibus",description:"A major work in the development of heliocentric astronomy."},
+{year:"1687 CE",title:"Newton publishes Principia",description:"A landmark work in classical mechanics and universal gravitation."},
+{year:"1929 CE",title:"Evidence for an expanding universe",description:"Observations associated with Edwin Hubble helped establish the expansion of the universe."}
+];
+
+const DEFAULT_SETTINGS={
+ password:"noctiluca",
+ quote:"The important thing is not to stop questioning.",
+ author:"ALBERT EINSTEIN",
+ creator:"Sofia Naaz"
+};
+
+/* STORAGE */
+const STORE="noctiluca-archive-v1";
+function freshData(){
+ return {
+  documents:structuredClone(STARTER_DOCS),
+  timeline:structuredClone(STARTER_TIMELINE),
+  bookmarks:[],
+  history:[],
+  settings:{...DEFAULT_SETTINGS}
+ };
+}
+function loadData(){
+ try{
+  const raw=localStorage.getItem(STORE);
+  if(!raw)return freshData();
+  const data=JSON.parse(raw);
+  return {
+   documents:Array.isArray(data.documents)?data.documents:structuredClone(STARTER_DOCS),
+   timeline:Array.isArray(data.timeline)?data.timeline:structuredClone(STARTER_TIMELINE),
+   bookmarks:Array.isArray(data.bookmarks)?data.bookmarks:[],
+   history:Array.isArray(data.history)?data.history:[],
+   settings:{...DEFAULT_SETTINGS,...(data.settings||{})}
+  };
+ }catch(e){return freshData()}
+}
+let data=loadData();
+let activeFilter="All";
+let currentDocument=null;
+let adminSection="overview";
+let editingId=null;
+
+function $(id){return document.getElementById(id)}
+function save(){
+ localStorage.setItem(STORE,JSON.stringify(data));
+ renderAll();
+}
+function esc(s){
+ return String(s??"").replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
+}
+function findDoc(id){return data.documents.find(d=>d.id===id)}
+
+/* BOTANICAL CARD DECORATION */
+function botanicalDecoration(index){
+ const positions=[
+  "top:0;right:0;transform:rotate(0deg)",
+  "bottom:0;left:0;transform:rotate(180deg)",
+  "top:0;left:0;transform:rotate(270deg)",
+  "bottom:0;right:0;transform:rotate(90deg)"
+ ];
+ return `<span aria-hidden="true" style="position:absolute;width:68px;height:68px;opacity:.8;pointer-events:none;${positions[index%4]}">
+ <svg viewBox="0 0 90 90" width="100%" height="100%">
+ <path d="M88 2 C60 20 78 42 48 50 S17 72 2 88" fill="none" stroke="#829879" stroke-width="1.8"/>
+ <path d="M64 25 Q39 7 31 30 Q49 40 64 25Z" fill="#9caf8d"/>
+ <path d="M47 51 Q17 35 13 58 Q30 67 47 51Z" fill="#8ba27f"/>
+ <g transform="translate(31 30)">
+ <ellipse rx="4" ry="9" fill="#fffdf5" transform="translate(0 -6)"/>
+ <ellipse rx="4" ry="9" fill="#fffdf5" transform="rotate(72) translate(0 -6)"/>
+ <ellipse rx="4" ry="9" fill="#fffdf5" transform="rotate(144) translate(0 -6)"/>
+ <ellipse rx="4" ry="9" fill="#fffdf5" transform="rotate(216) translate(0 -6)"/>
+ <ellipse rx="4" ry="9" fill="#fffdf5" transform="rotate(288) translate(0 -6)"/>
+ <circle r="2.5" fill="#d0ae68"/>
+ </g></svg></span>`;
+}
+
+/* RENDERING */
+function renderDepartments(){
+ const counts=Object.fromEntries(DEPARTMENTS.map(d=>[
+  d.category,data.documents.filter(x=>x.category===d.category).length
+ ]));
+ $("departmentGrid").innerHTML=DEPARTMENTS.map((d,i)=>`
+  <div class="card" data-department="${d.category}" style="min-height:220px">
+   ${i%2===0?botanicalDecoration(i):""}
+   <div class="symbol">${d.symbol}</div>
+   <div class="meta">DEPARTMENT / ${d.category.toUpperCase()}</div>
+   <h3>${esc(d.name)}</h3>
+   <p>${esc(d.desc)}</p>
+   <span class="pill">${counts[d.category]||0} FILES</span>
+   <div class="card-actions"><button class="btn small" data-open-dept="${d.category}">Enter department →</button></div>
+  </div>`).join("");
+ $("departmentGrid").querySelectorAll("[data-open-dept]").forEach(b=>{
+  b.addEventListener("click",()=>{
+   activeFilter=b.dataset.openDept;
+   document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("active",t.dataset.filter===activeFilter));
+   renderDocuments();
+   $("discoveries").scrollIntoView({behavior:"smooth"});
+  });
+ });
+}
+function renderDocuments(){
+ const q=$("searchInput").value.toLowerCase().trim();
+ const docs=data.documents.filter(d=>{
+  const matchFilter=activeFilter==="All"||d.category===activeFilter;
+  const text=[d.id,d.title,d.category,d.intro,d.body,d.notes].join(" ").toLowerCase();
+  return matchFilter&&text.includes(q);
+ });
+ if(!docs.length){
+  $("documentGrid").innerHTML='<div class="empty" style="grid-column:1/-1">No documents found. Perhaps this file has not been written yet.</div>';
+  return;
+ }
+ $("documentGrid").innerHTML=docs.map((d,i)=>`
+  <article class="card">
+   ${i%3===1?botanicalDecoration(i):""}
+   <button class="bookmark" data-bookmark="${esc(d.id)}" title="Bookmark">${data.bookmarks.includes(d.id)?"★":"☆"}</button>
+   <div class="symbol">${esc(d.symbol||"✧")}</div>
+   <div class="meta">${esc(d.category)} · ${esc(d.id)}</div>
+   <h3>${esc(d.title)}</h3>
+   <p>${esc(d.intro)}</p>
+   <div class="card-actions"><button class="btn small" data-read="${esc(d.id)}">Read file →</button></div>
+  </article>`).join("");
+ $("documentGrid").querySelectorAll("[data-read]").forEach(b=>b.addEventListener("click",()=>openDocument(b.dataset.read)));
+ $("documentGrid").querySelectorAll("[data-bookmark]").forEach(b=>b.addEventListener("click",()=>toggleBookmark(b.dataset.bookmark)));
+}
+function renderTimeline(){
+ $("timelineList").innerHTML=data.timeline.length
+ ?data.timeline.map(t=>`
+  <div class="timeline-item">
+   <div class="kicker">${esc(t.year)}</div>
+   <strong>${esc(t.title)}</strong>
+   <p>${esc(t.description)}</p>
+  </div>`).join("")
+ :'<div class="empty">No timeline entries yet.</div>';
+}
+function renderBookmarks(){
+ const docs=data.bookmarks.map(findDoc).filter(Boolean);
+ $("bookmarkGrid").innerHTML=docs.length?docs.map((d,i)=>`
+  <div class="card">
+   ${i%2===0?botanicalDecoration(i):""}
+   <div class="symbol">${esc(d.symbol||"✧")}</div>
+   <div class="meta">${esc(d.category)} · ${esc(d.id)}</div>
+   <h3>${esc(d.title)}</h3>
+   <p>${esc(d.intro)}</p>
+   <div class="card-actions"><button class="btn small" data-read="${esc(d.id)}">Read →</button><button class="btn outline small" data-unmark="${esc(d.id)}">Remove</button></div>
+  </div>`).join("")
+  :'<div class="empty" style="grid-column:1/-1">Nothing bookmarked yet. Save a document while reading.</div>';
+ $("bookmarkGrid").querySelectorAll("[data-read]").forEach(b=>b.addEventListener("click",()=>openDocument(b.dataset.read)));
+ $("bookmarkGrid").querySelectorAll("[data-unmark]").forEach(b=>b.addEventListener("click",()=>toggleBookmark(b.dataset.unmark)));
+}
+function renderHistory(){
+ const docs=data.history.map(findDoc).filter(Boolean);
+ $("historyList").innerHTML=docs.length?docs.map(d=>`
+  <div class="list-item" style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+   <div><strong style="font:16px var(--serif)">${esc(d.title)}</strong><div class="meta">${esc(d.id)} · ${esc(d.category)}</div></div>
+   <button class="btn outline small" data-read="${esc(d.id)}">Open</button>
+  </div>`).join("")
+  :'<div class="empty">Your reading history will appear here.</div>';
+ $("historyList").querySelectorAll("[data-read]").forEach(b=>b.addEventListener("click",()=>openDocument(b.dataset.read)));
+}
+function renderStats(){
+ $("totalDocs").textContent=data.documents.length;
+ $("totalSaved").textContent=data.bookmarks.length;
+ $("totalRead").textContent=data.history.length;
+ $("dailyQuote").textContent="“"+data.settings.quote+"”";
+ $("quoteAuthor").textContent=data.settings.author;
+}
+function renderAll(){
+ renderDepartments();renderDocuments();renderTimeline();
+ renderBookmarks();renderHistory();renderStats();
+}
+
+/* READER */
+function openDocument(id){
+ const d=findDoc(id);if(!d)return;
+ currentDocument=id;
+ $("readerId").textContent="DOCUMENT NO. "+d.id;
+ $("readerCategory").textContent=d.category+" / NOCTILUCA ARCHIVE";
+ $("readerTitle").textContent=d.title;
+ $("readerIntro").textContent=d.intro||"";
+ $("readerBody").textContent=d.body||"";
+ $("readerNotes").textContent=d.notes||"";
+ $("readerBookmark").textContent=data.bookmarks.includes(id)?"★ Bookmarked":"☆ Bookmark";
+ $("readerModal").classList.add("show");
+ data.history=[id,...data.history.filter(x=>x!==id)].slice(0,12);
+ save();
+}
+function closeReader(){$("readerModal").classList.remove("show")}
+$("readerClose").addEventListener("click",closeReader);
+$("readerClose2").addEventListener("click",closeReader);
+$("readerModal").addEventListener("click",e=>{if(e.target===$("readerModal"))closeReader()});
+function toggleBookmark(id){
+ data.bookmarks=data.bookmarks.includes(id)
+ ?data.bookmarks.filter(x=>x!==id)
+ :[id,...data.bookmarks];
+ save();
+ if(currentDocument===id)$("readerBookmark").textContent=data.bookmarks.includes(id)?"★ Bookmarked":"☆ Bookmark";
+}
+$("readerBookmark").addEventListener("click",()=>{if(currentDocument)toggleBookmark(currentDocument)});
+
+/* SEARCH */
+$("searchInput").addEventListener("input",renderDocuments);
+$("clearSearch").addEventListener("click",()=>{
+ $("searchInput").value="";activeFilter="All";
+ document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("active",t.dataset.filter==="All"));
+ renderDocuments();
+});
+document.querySelectorAll(".tab").forEach(t=>t.addEventListener("click",()=>{
+ activeFilter=t.dataset.filter;
+ document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===t));
+ renderDocuments();
+}));
+$("randomBtn").addEventListener("click",()=>{
+ if(!data.documents.length)return;
+ const d=data.documents[Math.floor(Math.random()*data.documents.length)];
+ openDocument(d.id);
+});
+
+/* LOGIN */
+function showLogin(){
+ $("loginModal").classList.add("show");
+ $("passwordInput").value="";
+ $("loginError").textContent="";
+ $("passwordInput").focus();
+}
+function closeLogin(){$("loginModal").classList.remove("show")}
+$("keyBtn").addEventListener("click",showLogin);
+$("loginCancel").addEventListener("click",closeLogin);
+$("loginBtn").addEventListener("click",()=>{
+ if($("passwordInput").value===data.settings.password){
+  closeLogin();$("adminModal").classList.add("show");
+  adminSection="overview";renderAdmin();
+ }else{$("loginError").textContent="That passphrase does not match."}
+});
+$("passwordInput").addEventListener("keydown",e=>{if(e.key==="Enter")$("loginBtn").click()});
+$("adminClose").addEventListener("click",()=>$("adminModal").classList.remove("show"));
+$("adminModal").addEventListener("click",e=>{if(e.target===$("adminModal"))$("adminModal").classList.remove("show")});
+document.querySelectorAll(".admin-tab").forEach(b=>b.addEventListener("click",()=>{
+ adminSection=b.dataset.admin;renderAdmin();
+}));
+
+/* ADMIN */
+function renderAdmin(){
+ document.querySelectorAll(".admin-tab").forEach(b=>b.classList.toggle("active",b.dataset.admin===adminSection));
+ const c=$("adminContent");
+ if(adminSection==="overview"){
+  c.innerHTML=`
+   <div class="stats">
+    <div class="stat"><strong>${data.documents.length}</strong><span>Documents</span></div>
+    <div class="stat"><strong>${data.timeline.length}</strong><span>Timeline entries</span></div>
+    <div class="stat"><strong>${data.bookmarks.length}</strong><span>Bookmarks</span></div>
+   </div>
+   <p class="notice">Welcome back, curator. You can add documents, edit the historical timeline, update the archive quotation and back up your collection here.</p>
+   <button class="btn" id="goDocs">Create a document</button>`;
+  $("goDocs").onclick=()=>{adminSection="documents";renderAdmin()};
+ }
+ if(adminSection==="documents")renderAdminDocuments(c);
+ if(adminSection==="timeline")renderAdminTimeline(c);
+ if(adminSection==="settings")renderAdminSettings(c);
+ if(adminSection==="backup")renderAdminBackup(c);
+}
+function renderAdminDocuments(c){
+ c.innerHTML=`
+ <div class="heading"><div><div class="kicker">Catalogue management</div><h2>Documents</h2></div><button class="btn" id="newDoc">+ New document</button></div>
+ <div id="adminDocForm"></div>
+ <div class="divider"></div>
+ <div class="grid two">${data.documents.map(d=>`
+  <div class="card">
+   <div class="meta">${esc(d.id)} · ${esc(d.category)}</div>
+   <h3>${esc(d.title)}</h3>
+   <div class="card-actions"><button class="btn small" data-edit="${esc(d.id)}">Edit</button><button class="btn danger small" data-delete="${esc(d.id)}">Delete</button></div>
+  </div>`).join("")}</div>`;
+ $("newDoc").onclick=()=>showDocumentForm(null);
+ c.querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>showDocumentForm(b.dataset.edit));
+ c.querySelectorAll("[data-delete]").forEach(b=>b.onclick=()=>{
+  const d=findDoc(b.dataset.delete);if(!d)return;
+  if(!confirm("Delete '"+d.title+"' permanently from this browser's archive?"))return;
+  data.documents=data.documents.filter(x=>x.id!==d.id);
+  data.bookmarks=data.bookmarks.filter(x=>x!==d.id);
+  data.history=data.history.filter(x=>x!==d.id);
+  save();renderAdmin();
+ });
+}
+function showDocumentForm(id){
+ editingId=id;
+ const d=id?findDoc(id):{id:"",title:"",category:"History",department:"history",symbol:"✧",intro:"",body:"",notes:""};
+ $("adminDocForm").innerHTML=`
+  <div class="panel" style="margin:15px 0">
+   <div class="kicker">${id?"Edit document":"New archive document"}</div>
+   <div class="form-grid">
+    <div><label>Document ID</label><input id="fId" value="${esc(d.id)}" placeholder="HIS-004"></div>
+    <div><label>Title</label><input id="fTitle" value="${esc(d.title)}"></div>
+    <div><label>Department</label><select id="fCategory">${["History","Science","Mystery","Writing","Ideas"].map(x=>`<option ${d.category===x?"selected":""}>${x}</option>`).join("")}</select></div>
+    <div><label>Symbol</label><input id="fSymbol" value="${esc(d.symbol||"✧")}"></div>
+    <div class="full"><label>Introduction</label><textarea id="fIntro">${esc(d.intro)}</textarea></div>
+    <div class="full"><label>Document content</label><textarea id="fBody" style="min-height:230px">${esc(d.body)}</textarea></div>
+    <div class="full"><label>Research notes / references</label><textarea id="fNotes">${esc(d.notes)}</textarea></div>
+   </div>
+   <div style="display:flex;gap:8px;margin-top:15px;flex-wrap:wrap">
+    <button class="btn" id="saveDoc">Save document</button>
+    <button class="btn outline" id="cancelDoc">Cancel</button>
+   </div>
+   <div class="notice" id="formMessage"></div>
+  </div>`;
+ $("cancelDoc").onclick=()=>{$("adminDocForm").innerHTML="";editingId=null};
+ $("saveDoc").onclick=()=>{
+  const obj={
+   id:$("fId").value.trim(),title:$("fTitle").value.trim(),
+   category:$("fCategory").value,symbol:$("fSymbol").value.trim()||"✧",
+   intro:$("fIntro").value.trim(),body:$("fBody").value,
+   notes:$("fNotes").value.trim(),
+   department:DEPARTMENTS.find(x=>x.category===$("fCategory").value)?.id||"ideas"
+  };
+  if(!obj.id||!obj.title||!obj.body.trim()){
+   $("formMessage").textContent="Please enter an ID, title and document content.";return;
+  }
+  const duplicate=data.documents.some(x=>x.id===obj.id&&x.id!==id);
+  if(duplicate){$("formMessage").textContent="That document ID already exists.";return;}
+  if(id){
+   const index=data.documents.findIndex(x=>x.id===id);
+   if(index>=0)data.documents[index]=obj;
+  }else data.documents.unshift(obj);
+  editingId=null;save();renderAdmin();
+ };
+}
+function renderAdminTimeline(c){
+ c.innerHTML=`
+  <div class="heading"><div><div class="kicker">Chronology management</div><h2>Timeline</h2></div></div>
+  <div class="panel">
+   <label>Year / date</label><input id="tYear" placeholder="e.g. 1914 CE">
+   <label>Event title</label><input id="tTitle" placeholder="Event title">
+   <label>Description</label><textarea id="tDescription"></textarea>
+   <button class="btn" id="addTimeline" style="margin-top:12px">Add timeline entry</button>
+  </div>
+  <div style="margin-top:18px">${data.timeline.map((t,i)=>`
+   <div class="list-item" style="display:flex;justify-content:space-between;gap:10px;align-items:center">
+    <div><div class="kicker">${esc(t.year)}</div><strong>${esc(t.title)}</strong><p class="small-note">${esc(t.description)}</p></div>
+    <button class="btn danger small" data-remove-time="${i}">Delete</button>
+   </div>`).join("")}</div>`;
+ $("addTimeline").onclick=()=>{
+  const year=$("tYear").value.trim(),title=$("tTitle").value.trim(),description=$("tDescription").value.trim();
+  if(!year||!title||!description){alert("Complete all three fields.");return}
+  data.timeline.push({year,title,description});save();renderAdmin();
+ };
+ c.querySelectorAll("[data-remove-time]").forEach(b=>b.onclick=()=>{
+  if(confirm("Delete this timeline entry?")){
+   data.timeline.splice(Number(b.dataset.removeTime),1);save();renderAdmin();
+  }
+ });
+}
+function renderAdminSettings(c){
+ c.innerHTML=`
+  <div class="kicker">Archive identity</div><h2>Settings</h2>
+  <label>Archive quotation</label><textarea id="setQuote">${esc(data.settings.quote)}</textarea>
+  <label>Quote attribution</label><input id="setAuthor" value="${esc(data.settings.author)}">
+  <label>Creator name</label><input id="setCreator" value="${esc(data.settings.creator)}">
+  <label>New curator password</label><input id="setPassword" type="password" placeholder="Enter a new password">
+  <button class="btn" id="saveSettings" style="margin-top:15px">Save settings</button>
+  <p class="notice">This is a local convenience lock only. A static website cannot securely hide its source code or archive data.</p>`;
+ $("saveSettings").onclick=()=>{
+  data.settings.quote=$("setQuote").value.trim()||DEFAULT_SETTINGS.quote;
+  data.settings.author=$("setAuthor").value.trim()||DEFAULT_SETTINGS.author;
+  data.settings.creator=$("setCreator").value.trim()||DEFAULT_SETTINGS.creator;
+  if($("setPassword").value.trim())data.settings.password=$("setPassword").value.trim();
+  save();renderAdmin();alert("Settings saved.");
+ };
+}
+function renderAdminBackup(c){
+ c.innerHTML=`
+  <div class="kicker">Preserve your collection</div><h2>Backup & Restore</h2>
+  <p class="desc">Export your documents, timeline, settings and saved reading data into a JSON file. Import it later to restore your archive.</p>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:20px">
+   <button class="btn" id="exportBackup">Export archive JSON</button>
+   <button class="btn outline" id="importButton">Import archive JSON</button>
+   <input type="file" id="importFile" accept=".json,application/json" class="hidden">
+  </div>
+  <hr style="border:0;border-top:1px solid var(--line);margin:25px 0">
+  <div class="kicker">Restore starter collection</div>
+  <p class="notice">This replaces the current archive with its original starter documents and timeline. Export a backup first if you want to keep your changes.</p>
+  <button class="btn danger" id="resetArchive">Restore starter archive</button>
+  <div id="backupMessage" class="notice"></div>`;
+ $("exportBackup").onclick=exportBackup;
+ $("importButton").onclick=()=>$("importFile").click();
+ $("importFile").onchange=importBackup;
+ $("resetArchive").onclick=()=>{
+  if(!confirm("Replace your current archive with the starter collection?"))return;
+  const password=data.settings.password;
+  data=freshData();data.settings.password=password;
+  save();renderAdmin();
+ };
+}
+
+/* BACKUP */
+function exportBackup(){
+ const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+ downloadBlob(blob,"noctiluca-backup.json");
+}
+function importBackup(e){
+ const file=e.target.files[0];if(!file)return;
+ const reader=new FileReader();
+ reader.onload=()=>{
+  try{
+   const imported=JSON.parse(reader.result);
+   if(!Array.isArray(imported.documents)||!Array.isArray(imported.timeline))throw new Error("Invalid archive format");
+   if(!confirm("Import this archive? Your current collection will be replaced."))return;
+   data={
+    documents:imported.documents,
+    timeline:imported.timeline,
+    bookmarks:Array.isArray(imported.bookmarks)?imported.bookmarks:[],
+    history:Array.isArray(imported.history)?imported.history:[],
+    settings:{...DEFAULT_SETTINGS,...(imported.settings||{})}
+   };
+   save();renderAdmin();
+   alert("Archive imported successfully.");
+  }catch(err){alert("Could not import this file. Check that it is a valid NOCTILUCA backup.")}
+ };
+ reader.readAsText(file);
+}
+function downloadBlob(blob,name){
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");
+ a.href=url;a.download=name;a.click();
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+
+/* KEYBOARD SHORTCUTS */
+document.addEventListener("keydown",e=>{
+ if(e.key==="Escape"){
+  closeReader();closeLogin();$("adminModal").classList.remove("show");
+ }
+});
+
+/* START */
+renderAll();
+</script>
+</body>
+</html>
